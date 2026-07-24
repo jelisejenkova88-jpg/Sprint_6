@@ -8,7 +8,7 @@ class OrderPageLocators:
     ADDRESS_FIELD = (By.XPATH, './/input[contains(@placeholder, "Адрес")]') # Поле "Адрес"
     METRO_STATION_FIELD = (By.XPATH, './/input[contains(@placeholder, "метро")]') # Поле "Станция метро"
     METRO_OPTIONS = (By.XPATH, './/input[contains(@placeholder, "метро")]/ancestor::div//ul') # Список станций
-    PHONE_NUMBER_FIELD = (By.XPATH, "/html/body/div/div/div[2]/div[2]/div[5]/input") # Поле "Телефон"
+    PHONE_NUMBER_FIELD = (By.XPATH, './/input[contains(@placeholder, "Телефон")]') # Поле "Телефон"
     SUBMIT_BUTTON = (By.CSS_SELECTOR, ".Button_Button__ra12g.Button_Middle__1CSJM") # Кнопка "Далее"
 
     DATE_FIELD = (By.XPATH, './/input[@placeholder="* Когда привезти самокат"]') # Поле "Дата"
