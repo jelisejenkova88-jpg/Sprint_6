@@ -22,7 +22,7 @@ class OrderPage(BasePage):
     def set_metro_station_by_click(self, station_name):
         input_field = self._wait_for_element_to_be_clickable(OrderPageLocators.METRO_STATION_FIELD)
         input_field.click()
-        options = WebDriverWait(self.driver, 10).until(EC.visibility_of_all_elements_located(OrderPageLocators.METRO_OPTIONS))
+        options = self._wait_for_visibility_of_all_elements(OrderPageLocators.METRO_OPTIONS)
         target_option = None
         for option in options:
             if station_name.lower() in option.text.lower():
@@ -31,7 +31,7 @@ class OrderPage(BasePage):
         if target_option is None:
             raise AssertionError(f"Станция '{station_name}' не найдена в списке")
         
-        self.driver.execute_script("arguments[0].scrollIntoView(true);", target_option)
+        self.scroll_element(target_option)
         target_option.click()
 
     @allure.step("Заполнение первой формы заказа: {name} {surname}")
@@ -49,16 +49,14 @@ class OrderPage(BasePage):
         element.clear()
         element.send_keys(date_str)
         element.send_keys(Keys.ENTER)
-        WebDriverWait(self.driver, 10).until(EC.text_to_be_present_in_element_value(OrderPageLocators.DATE_FIELD,date_str))
+        self._wait_for_text_in_element_value(OrderPageLocators.DATE_FIELD, date_str, timeout=15)
 
     @allure.step("Выбор периода аренды: {days_text}")        
     def set_rental_period(self, days_text: str):
         rental_field = self._wait_for_element_to_be_clickable(OrderPageLocators.RENTAL_PERIOD_FIELD)
         rental_field.click()
-        wait = WebDriverWait(self.driver, 15)
-        wait.until(EC.visibility_of_all_elements_located(OrderPageLocators.DAYS_OPTIONS))
 
-        options = self.driver.find_elements(*OrderPageLocators.DAYS_OPTIONS)
+        options = self._wait_for_visibility_of_all_elements(OrderPageLocators.DAYS_OPTIONS, timeout=15)
         target_option = None
         search_text = days_text.strip().lower()
 
@@ -69,7 +67,7 @@ class OrderPage(BasePage):
         if target_option is None:
             raise AssertionError(f"Не найдено значение '{days_text}' в списке")
         
-        self.driver.execute_script("arguments[0].scrollIntoView(true);", target_option)
+        self.scroll_element(target_option)
         target_option.click()
 
     @allure.step("Выбор цвера самоката: {color_name}")
@@ -99,11 +97,17 @@ class OrderPage(BasePage):
 
     @allure.step("Получение сообщения об успешном заказе")
     def get_success_order_message(self):
-        return self.driver.find_element(*OrderPageLocators.SUCCESS_ORDER_MESSAGE).text.strip()
+        element = self._wait_for_element(OrderPageLocators.SUCCESS_ORDER_MESSAGE)
+        return element.text.strip()
 
     @allure.step("Завершение оформления заказа: подтверждение, ожидание и получение сообщения")
     def complete_order_confirmation(self):
         self.confirm_order_popup()
         self.wait_for_success_popup()
         return self.get_success_order_message()
-    
+
+    @allure.step("Клик по логотипу и проверка URL dzen.ru")
+    def click_yandex_logo_and_verify_dzen(self):
+        self.wait_for_new_tab()
+        self.switch_to_last_tab()
+        self.wait_url_contains("dzen.ru")

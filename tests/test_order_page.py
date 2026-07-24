@@ -19,8 +19,7 @@ class TestOrderPage:
     @classmethod
     def setup_class(cls):
         cls.driver = webdriver.Firefox()
-
-
+        
     @pytest.mark.parametrize("name,surname,address,station_name,phone_number,date_str, days_text, color_name, comment_text",
                              [("Анна", "Смирнова", "пр. Мира, 10", "Проспект Мира", "89999999999", "30.07.2026", "семеро суток", "чёрный жемчуг", "Позвонить перед приездом"),
                               ("Иван", "Сидоров", "ул. Ленинский проспект, 25", "Тропарёво", "89991110000", "15.08.2026", "сутки", "серая безысходность", "Не звонить и не писать")])
@@ -66,13 +65,9 @@ class TestOrderPage:
         order_page.click_element(OrderPageLocators.ORDER_STATUS_BUTTON)
         order_page._wait_for_element_to_be_clickable(MainPageLocators.YANDEX_LOGO)
         order_page.click_element(MainPageLocators.YANDEX_LOGO)
-        
-        wait = WebDriverWait(self.driver, 15)
-        wait.until(lambda d: len(d.window_handles) > 1, message= "После клика по логотипу не появилась новая вкладка")
-        self.driver.switch_to.window(self.driver.window_handles[-1])
-        wait.until(lambda d: "dzen.ru" in d.current_url, message = "Не встречается 'dzen.ru' в названии URL")
+        order_page.click_yandex_logo_and_verify_dzen
 
-        assert "dzen.ru" in self.driver.current_url
+        assert "dzen.ru" in order_page.get_current_url() 
 
     @classmethod
     def teardown_class(cls):
