@@ -14,12 +14,7 @@ from pages.order_page import OrderPage
 
 class TestOrderPage:
 
-    driver = None
 
-    @classmethod
-    def setup_class(cls):
-        cls.driver = webdriver.Firefox()
-        
     @pytest.mark.parametrize("name,surname,address,station_name,phone_number,date_str, days_text, color_name, comment_text",
                              [("Анна", "Смирнова", "пр. Мира, 10", "Проспект Мира", "89999999999", "30.07.2026", "семеро суток", "чёрный жемчуг", "Позвонить перед приездом"),
                               ("Иван", "Сидоров", "ул. Ленинский проспект, 25", "Тропарёво", "89991110000", "15.08.2026", "сутки", "серая безысходность", "Не звонить и не писать")])
@@ -27,8 +22,8 @@ class TestOrderPage:
     @allure.description("При успешном оформлении заказа проверяет:\n"
     "1. Доступность верхней кнопки 'Заказать' для новых заказов.\n"
     "2. Корректность перехода на главную страницу при клике на логотип 'Самокат'.")
-    def test_order_via_top_button_and_logo_samokat(self, name, surname, address, station_name, phone_number, date_str, days_text, color_name, comment_text):
-        order_page = OrderPage(self.driver)
+    def test_order_via_top_button_and_logo_samokat(self, driver, name, surname, address, station_name, phone_number, date_str, days_text, color_name, comment_text):
+        order_page = OrderPage(driver)
         order_page.open()
         order_page.accept_cookies()
         order_page.open_from_main_page(MainPageLocators.HEADER_ORDER_BUTTON)
@@ -51,8 +46,8 @@ class TestOrderPage:
     @allure.description("При успешном оформлении заказа проверяет:\n"
     "1. Доступность нижней кнопки 'Заказать' для новых заказов.\n"
     "2. Корректность перехода на страницу Дзена при клике на логотип 'Яндекс'.")
-    def test_order_via_bottom_button_and_logo_yandex(self, name, surname, address, station_name, phone_number, date_str, days_text, color_name, comment_text):
-        order_page = OrderPage(self.driver)
+    def test_order_via_bottom_button_and_logo_yandex(self, driver, name, surname, address, station_name, phone_number, date_str, days_text, color_name, comment_text):
+        order_page = OrderPage(driver)
         order_page.open()
         order_page.accept_cookies()
         order_page.scroll_to_element(MainPageLocators.BOTTOM_ORDER_BUTTON)
@@ -69,6 +64,3 @@ class TestOrderPage:
 
         assert "dzen.ru" in order_page.get_current_url() 
 
-    @classmethod
-    def teardown_class(cls):
-        cls.driver.quit() 

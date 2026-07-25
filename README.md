@@ -24,6 +24,7 @@ SPRINT_6/
 │   ├── test_faq_page.py      # Тесты FAQ страницы
 │   └── test_order_page.py    # Тесты страницы заказа
 ├── requirements.txt          # Зависимости
+├── conftest.py               # Фикстура driver
 └── url.py/                   # url
 
 ## Покрытые сценарии

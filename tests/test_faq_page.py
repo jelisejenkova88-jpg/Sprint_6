@@ -13,13 +13,6 @@ from url import MAIN_URL
 
 class TestFaqPage:
 
-    driver = None
-
-    @classmethod
-    def setup_class(cls):
-        cls.driver = webdriver.Firefox()
-
-
     @pytest.mark.parametrize('question_locator,answer_locator, expected_text',
                              [(FaqPageLocators.QUESTION_COST, FaqPageLocators.ANSWER_COST, "Сутки — 400 рублей. Оплата курьеру — наличными или картой."),
                               (FaqPageLocators.QUESTION_MULTIPLE_ORDERS, FaqPageLocators.ANSWER_MULTIPLE_ORDERS, "Пока что у нас так: один заказ — один самокат. Если хотите покататься с друзьями, можете просто сделать несколько заказов — один за другим."),
@@ -43,8 +36,8 @@ class TestFaqPage:
                               )
     @allure.title("FAQ: ответ на вопрос '{ids}' соответствует ожидаемому")
     @allure.description("Проверка, что при клике на вопрос в разделе FAQ ответ раскрывается и текст ответа точно совпадает с эталонным (из тестовых данных).")       
-    def test_faq_question_opens_and_shows_correct_answer(self, question_locator, answer_locator, expected_text):
-        faq_page = FaqPage(self.driver)
+    def test_faq_question_opens_and_shows_correct_answer(self, driver, question_locator, answer_locator, expected_text):
+        faq_page = FaqPage(driver)
         faq_page.open()
         faq_page.accept_cookies()
         faq_page.scroll_to_element(FaqPageLocators.FAQ_SECTION)
@@ -52,8 +45,4 @@ class TestFaqPage:
         answer_text = faq_page.get_text_from_element(answer_locator)
         assert answer_text == expected_text
     
-
-    @classmethod
-    def teardown_class(cls):
-        cls.driver.quit() 
         
