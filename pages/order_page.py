@@ -105,9 +105,3 @@ class OrderPage(BasePage):
         self.confirm_order_popup()
         self.wait_for_success_popup()
         return self.get_success_order_message()
-
-    @allure.step("Клик по логотипу и проверка URL dzen.ru")
-    def click_yandex_logo_and_verify_dzen(self):
-        self.wait_for_new_tab()
-        self.switch_to_last_tab()
-        self.wait_url_contains("dzen.ru")
